@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "SIRE Landing Page"
+version = "1.0.0"
+id = "artifacts/sire-landing"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+localPort = 18318
+name = "web"
+paths = ["/"]
+
+[services.development]
+run = "pnpm --filter @workspace/sire-landing run dev"
+
+[services.env]
+PORT = "18318"
+BASE_PATH = "/"
+
+[services.production]
+build = ["pnpm", "--filter", "@workspace/sire-landing", "run", "build"]
+publicDir = "artifacts/sire-landing/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
