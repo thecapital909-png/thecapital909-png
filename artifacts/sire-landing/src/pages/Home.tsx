@@ -35,14 +35,14 @@ function DigitUnit({ value, label }: DigitUnitProps) {
 
   return (
     <div className="flex flex-col items-center gap-1">
-      <div className="digit-wrap" style={{ minWidth: "2.4rem" }}>
+      <div className="digit-wrap" style={{ minWidth: "2.6rem" }}>
         <span
           key={animKey}
           className={`digit-enter${isUrgent ? " pulse-urgent" : ""}`}
           style={{
             color: "rgb(237, 184, 0)",
             fontFamily: '"Courier New", monospace',
-            fontSize: "2.5rem",
+            fontSize: "2.75rem",
             fontWeight: 700,
             lineHeight: 1,
             letterSpacing: "-0.02em",
@@ -78,9 +78,10 @@ export default function Home() {
     <div className="bg-animated">
       <div className="grain-overlay" />
       <div
-        className="flex flex-col items-center justify-center w-full px-6 gap-8"
+        className="flex flex-col items-center justify-center w-full px-6 gap-10"
         style={{ position: "relative", zIndex: 3 }}
       >
+        {/* 1. LOGO */}
         <div className="fade-logo flex items-center justify-center">
           <img
             alt="SIRE Logo"
@@ -90,6 +91,54 @@ export default function Home() {
           />
         </div>
 
+        {/* 2. COUNTDOWN */}
+        <div className="fade-countdown flex gap-6">
+          <DigitUnit value={time.days} label="DAYS" />
+          <span
+            style={{
+              color: "rgb(237, 184, 0)",
+              opacity: 0.4,
+              fontSize: "2rem",
+              fontWeight: 300,
+              alignSelf: "flex-start",
+              marginTop: "4px",
+              lineHeight: 1,
+            }}
+          >
+            :
+          </span>
+          <DigitUnit value={time.hours} label="HRS" />
+          <span
+            style={{
+              color: "rgb(237, 184, 0)",
+              opacity: 0.4,
+              fontSize: "2rem",
+              fontWeight: 300,
+              alignSelf: "flex-start",
+              marginTop: "4px",
+              lineHeight: 1,
+            }}
+          >
+            :
+          </span>
+          <DigitUnit value={time.minutes} label="MIN" />
+          <span
+            style={{
+              color: "rgb(237, 184, 0)",
+              opacity: 0.4,
+              fontSize: "2rem",
+              fontWeight: 300,
+              alignSelf: "flex-start",
+              marginTop: "4px",
+              lineHeight: 1,
+            }}
+          >
+            :
+          </span>
+          <DigitUnit value={time.seconds} label="SEC" />
+        </div>
+
+        {/* 3. TAGLINE + 4. DROP INFO */}
         <div className="fade-tagline flex flex-col items-center gap-3">
           <p
             style={{
@@ -110,52 +159,6 @@ export default function Home() {
           >
             D R O P &nbsp; 0 0 1 &nbsp; — &nbsp; 2 0 2 7
           </p>
-        </div>
-
-        <div className="fade-countdown flex gap-6">
-          <DigitUnit value={time.days} label="DAYS" />
-          <span
-            style={{
-              color: "rgb(237, 184, 0)",
-              opacity: 0.4,
-              fontSize: "1.8rem",
-              fontWeight: 300,
-              alignSelf: "flex-start",
-              marginTop: "4px",
-              lineHeight: 1,
-            }}
-          >
-            :
-          </span>
-          <DigitUnit value={time.hours} label="HRS" />
-          <span
-            style={{
-              color: "rgb(237, 184, 0)",
-              opacity: 0.4,
-              fontSize: "1.8rem",
-              fontWeight: 300,
-              alignSelf: "flex-start",
-              marginTop: "4px",
-              lineHeight: 1,
-            }}
-          >
-            :
-          </span>
-          <DigitUnit value={time.minutes} label="MIN" />
-          <span
-            style={{
-              color: "rgb(237, 184, 0)",
-              opacity: 0.4,
-              fontSize: "1.8rem",
-              fontWeight: 300,
-              alignSelf: "flex-start",
-              marginTop: "4px",
-              lineHeight: 1,
-            }}
-          >
-            :
-          </span>
-          <DigitUnit value={time.seconds} label="SEC" />
         </div>
       </div>
     </div>

@@ -334,12 +334,12 @@ html, body, #root {
   animation: fadeInUp 0.8s ease 0s forwards;
 }
 
-.fade-tagline {
+.fade-countdown {
   opacity: 0;
   animation: fadeInUp 0.8s ease 1.2s forwards;
 }
 
-.fade-countdown {
+.fade-tagline {
   opacity: 0;
   animation: fadeInUp 0.8s ease 1.6s forwards;
 }
@@ -358,7 +358,7 @@ html, body, #root {
 .digit-wrap {
   position: relative;
   overflow: hidden;
-  height: 3rem;
+  height: 3.3rem;
   display: flex;
   align-items: center;
   justify-content: center;
